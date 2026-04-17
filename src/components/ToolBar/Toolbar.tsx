@@ -1,3 +1,6 @@
+
+import styles from '../../styles/Toolbar.module.css';
+
 interface ToolbarProps {
   onFormat: () => void;
   onMinify: () => void;
@@ -16,43 +19,34 @@ export const Toolbar = ({
   hasOutput
 }: ToolbarProps) => {
   return (
-    <div style={{ 
-      padding: '16px', 
-      borderBottom: '1px solid #ddd',
-      display: 'flex',
-      gap: '8px',
-      flexWrap: 'wrap'
-    }}>
-      <button onClick={onFormat} style={buttonStyle}>
-        🔧 Format
-      </button>
-      <button onClick={onMinify} style={buttonStyle}>
-        📦 Minify
-      </button>
-      <button onClick={onCopy} disabled={!hasOutput} style={{...buttonStyle, ...(hasOutput ? {} : disabledStyle)}}>
-        📋 Copy
-      </button>
-      <button onClick={onClear} style={buttonStyle}>
-        🗑️ Clear
-      </button>
-      <button onClick={onSample} style={buttonStyle}>
-        📝 Sample
-      </button>
-    </div>
+    <nav className={styles.navbar}>
+      {/* Logo Section */}
+      <a href="#" className={styles.logo}>
+        🧰 MAYO <span>Formatter</span>
+      </a>
+
+      {/* Button Group */}
+      <div className={styles.buttonGroup}>
+        <button onClick={onFormat} className="btn btn-primary">
+          <span className={styles.btnIcon}>🔧</span> Format
+        </button>
+        <button onClick={onMinify} className="btn btn-secondary">
+          <span className={styles.btnIcon}>📦</span> Minify
+        </button>
+        <button
+          onClick={onCopy}
+          className={`btn btn-secondary ${!hasOutput ? 'btn-disabled' : ''}`}
+          disabled={!hasOutput}
+        >
+          <span className={styles.btnIcon}>📋</span> Copy
+        </button>
+        <button onClick={onClear} className="btn btn-secondary">
+          <span className={styles.btnIcon}>🗑️</span> Clear
+        </button>
+        <button onClick={onSample} className="btn btn-secondary">
+          <span className={styles.btnIcon}>📝</span> Sample
+        </button>
+      </div>
+    </nav>
   );
-};
-
-const buttonStyle = {
-  padding: '8px 16px',
-  cursor: 'pointer',
-  backgroundColor: '#007bff',
-  color: 'white',
-  border: 'none',
-  borderRadius: '4px',
-  fontSize: '14px'
-};
-
-const disabledStyle = {
-  opacity: 0.5,
-  cursor: 'not-allowed'
 };
